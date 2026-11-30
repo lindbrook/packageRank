@@ -1,3 +1,8 @@
+### packageRank 0.10.0.9000
+
+- set multi.plot = FALSE if single package passed to plot.cranDownloads().
+
+
 ### packageRank 0.10.0
 
 - upstream Posit/RStudio data (missing dates) restored:

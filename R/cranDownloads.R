@@ -121,6 +121,8 @@ plot.cranDownloads <- function(x, statistic = "count", graphics = "auto",
     if (x$to == x$from & multi.plot == FALSE) multi.plot <- TRUE
   }
 
+  if (length(x$package) == 1) if (isTRUE(multi.plot)) multi.plot <- FALSE
+
   if (is.logical(log.y) == FALSE) {
     stop("log.y must be TRUE or FALSE.", call. = FALSE)
   }
