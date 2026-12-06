@@ -81,8 +81,8 @@ packageHistory <- function(package = "cholera", check.package = TRUE) {
     }
   }
   
-  if (length(out) == 1) out[[1]]
-  else out
+  class(out) <- "packageHistory"
+  out
 }
 
 transform_pkgsearch <- function(history) {
