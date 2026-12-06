@@ -1,3 +1,8 @@
+### packageRank 0.10.0.9001
+
+- add/set "packageHistory" class and set output to list.
+
+
 ### packageRank 0.10.0.9000
 
 - set multi.plot = FALSE if single package passed to plot.cranDownloads().

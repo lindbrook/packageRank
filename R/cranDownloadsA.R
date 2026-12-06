@@ -44,9 +44,8 @@ cranDownloadsA <- function(package = NULL, when = NULL, from = NULL,
     if (!"R" %in% package) {
       if (check.package) package <- checkPackage(package)
       
-      first.published <- do.call(c, lapply(package, function(pkg) {
-        packageHistory(pkg, check.package = FALSE)[1, "Date"]
-      }))
+      h <- packageHistory(package, check.package = FALSE)
+      first.published <- do.call(c, lapply(h, function(x) x[1, ]$Date))
       
       # w/o checkPackage(), NAs represent missing/misspelled packages 
       pkg.not.found <- is.na(first.published)

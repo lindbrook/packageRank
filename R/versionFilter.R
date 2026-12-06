@@ -7,7 +7,7 @@
 #' @noRd
 
 versionFilter <- function(dat, packages, ymd) {
-  history <- packageHistory(packages, check.package = FALSE)
+  history <- packageHistory(packages, check.package = FALSE)[[1]]
   ver.test <- history$Date <= ymd
   if (length(ver.test) == 1) {
     ver <- history[ver.test, "Version"]

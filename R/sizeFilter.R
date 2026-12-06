@@ -33,7 +33,7 @@ sizeFilter <- function(dat, package) {
     version.data <- packageHistory(cran.pkg, check.package = FALSE)
 
     sz <- size.data
-    ver <- version.data
+    ver <- version.data[[1]]
    
     latest.ver <- ver[nrow(ver), "Version"]
     # Exception: source, no binary
