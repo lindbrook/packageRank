@@ -1,3 +1,8 @@
+### packageRank 0.10.0.9002
+
+- add plot and print methods for packageHistory().
+
+
 ### packageRank 0.10.0.9001
 
 - add/set "packageHistory" class and set output to list.
