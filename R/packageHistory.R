@@ -108,6 +108,68 @@ transform_pkgsearch <- function(history) {
   }) 
 }
 
+#' Plot method for packageHistory().
+#'
+#' @param x object.
+#' @param include.today Logical.
+#' @param ... Additional plotting parameters.
+#' @export
+
+plot.packageHistory <- function(x, include.today = TRUE, ...) {
+  if (include.today) omega <- logDate()
+  if (length(x) == 1) {
+    pkg <- x[[1]]
+    pkg.nm <- names(x[1])
+    xs <- as.Date(pkg$Date)
+    ys <- rep(1, length(xs))
+    if (include.today) {
+      xlim <- range(c(xs, omega))
+    } else {
+      xlim <- range(xs)
+    }
+    plot(xs, ys, xlab = "Date", ylab = NA, yaxt = "n", xlim = xlim, type = "l",
+      main = paste(pkg.nm, "- release history"))
+    points(xs, ys, pch = 0, cex = 0.75)
+    segments(xs[length(xs)], 1, omega, 1, lty = "dashed", col = "red")
+    points(omega, 1, pch = "|", col = "red")
+    axis(3, at = xs[1], labels = xs[1], cex.axis = 3/4, padj = 0.9)
+    axis(3, at = omega, labels = omega, cex.axis = 3/4, col.axis = "red",
+      col.ticks = "red", padj = 0.9)
+  } else if (length(x) > 1) {
+    grDevices::devAskNewPage(ask = TRUE)
+    invisible(lapply(seq_along(x), function(i) {
+      pkg <- x[[i]]
+      pkg.nm <- names(x[i])
+      xs <- as.Date(pkg$Date)
+      ys <- rep(1, length(xs))
+      if (include.today) {
+        xlim <- range(c(xs, omega))
+      } else {
+        xlim <- range(xs)
+      }
+      plot(xs, ys, xlab = "Date", ylab = NA, yaxt = "n", xlim = xlim,
+        type = "l", main = paste(pkg.nm, "- release history"))
+      points(xs, ys, pch = 0, cex = 0.75)
+      segments(xs[length(xs)], 1, omega, 1, lty = "dashed", col = "red")
+      points(omega, 1, pch = "|", col = "red")
+      axis(3, at = xs[1], labels = xs[1], cex.axis = 3/4, padj = 0.9)
+      axis(3, at = omega, labels = omega, cex.axis = 3/4, col.axis = "red",
+        col.ticks = "red", padj = 0.9)
+    }))
+    grDevices::devAskNewPage(ask = FALSE)
+  }
+}
+
+#' Print method for packageHistory().
+#' @param x object.
+#' @param ... Additional parameters.
+#' @export
+
+print.packageHistory <- function(x, ...) {
+  class(x) <- NULL
+  print.default(x)
+}
+
 #' Scrape package version history CRAN and Archive.
 #'
 #' History of version, date and size (source file).
