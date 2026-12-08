@@ -68,7 +68,7 @@ cranDownloadsA <- function(package = NULL, when = NULL, from = NULL,
         first.published[first.published < first.log] <- first.log
       }
     } else {
-      r.history <- packageHistory("R", check.package = check.package)
+      r.history <- packageHistory("R", check.package = check.package)[[1]]
       first.published <- r.history[1, "Date"]
       if (first.r_log >= first.published) first.published <- first.r_log
     }

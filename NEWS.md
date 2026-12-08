@@ -1,3 +1,8 @@
+### packageRank 0.10.0.9003
+
+- fix packageHistory() output in cranDownloadsA(package = "R").
+
+
 ### packageRank 0.10.0.9002
 
 - add plot and print methods for packageHistory().
