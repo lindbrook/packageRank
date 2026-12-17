@@ -1,3 +1,8 @@
+### packageRank 0.10.0.9004
+
+- enable weekend = TRUE in plot.cranDownloads(grpahics = "ggplot2").
+
+
 ### packageRank 0.10.0.9003
 
 - fix packageHistory() output in cranDownloadsA(package = "R").
