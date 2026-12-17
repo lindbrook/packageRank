@@ -569,7 +569,36 @@ cranPlot <- function(x, statistic, graphics, obs.ct, points, log.y, smooth,
       } else {
         p <- p + ggplot2::geom_line(linewidth = 1/3)
         
-        if (points) p <- p + ggplot2::geom_point()
+        if (points & !weekend) {
+          p <- p + ggplot2::geom_point()
+        } else if (!points & weekend) {
+          wknd <- weekdays(dat$date) %in% c("Saturday", "Sunday")
+          dat$wknd <- ifelse(isTRUE(wknd), "Sa-Su", "M-F")
+          Weekend <- dat[wknd == TRUE, ]
+          p <- p + 
+            ggplot2::scale_shape_manual(
+              name = NULL,
+              breaks = c("M-F", "Sa-Su"),
+              values = c(16, 1)) +
+            ggplot2::geom_point(
+              data = Weekend,
+              mapping = ggplot2::aes(shape = "Sa-Su"))
+        } else if (points & weekend) {
+          wknd <- weekdays(dat$date) %in% c("Saturday", "Sunday")
+          dat$wknd <- ifelse(isTRUE(wknd), "Sa-Su", "M-F")
+          Weekday <- dat[wknd == FALSE, ]
+          Weekend <- dat[wknd == TRUE, ]
+          p <- p + ggplot2::scale_shape_manual(
+              name = NULL,
+              breaks = c("M-F", "Sa-Su"),
+              values = c(16, 1)) +
+            ggplot2::geom_point(
+              data = Weekday,
+              mapping = ggplot2::aes(shape = "M-F")) +
+            ggplot2::geom_point(
+              data = Weekend,
+              mapping = ggplot2::aes(shape = "Sa-Su"))
+        }
         
         if (log.y) {
           p <- p + ggplot2::scale_y_log10() + 
@@ -1389,7 +1418,37 @@ singlePlot <- function(x, statistic, graphics, obs.ct, points, smooth,
 
       } else {
         p <- p + ggplot2::geom_line(linewidth = 1/3)
-        if (points) p <- p + ggplot2::geom_point()
+        
+        if (points & !weekend) {
+          p <- p + ggplot2::geom_point()
+        } else if (!points & weekend) {
+          wknd <- weekdays(dat$date) %in% c("Saturday", "Sunday")
+          dat$wknd <- ifelse(isTRUE(wknd), "Sa-Su", "M-F")
+          Weekend <- dat[wknd == TRUE, ]
+          p <- p + 
+            ggplot2::scale_shape_manual(
+              name = NULL,
+              breaks = c("M-F", "Sa-Su"),
+              values = c(16, 1)) +
+            ggplot2::geom_point(
+              data = Weekend,
+              mapping = ggplot2::aes(shape = "Sa-Su"))
+        } else if (points & weekend) {
+          wknd <- weekdays(dat$date) %in% c("Saturday", "Sunday")
+          dat$wknd <- ifelse(isTRUE(wknd), "Sa-Su", "M-F")
+          Weekday <- dat[wknd == FALSE, ]
+          Weekend <- dat[wknd == TRUE, ]
+          p <- p + ggplot2::scale_shape_manual(
+              name = NULL,
+              breaks = c("M-F", "Sa-Su"),
+              values = c(16, 1)) +
+            ggplot2::geom_point(
+              data = Weekday,
+              mapping = ggplot2::aes(shape = "M-F")) +
+            ggplot2::geom_point(
+              data = Weekend,
+              mapping = ggplot2::aes(shape = "Sa-Su"))
+        }
       }
 
       if (log.y) {
@@ -2186,7 +2245,37 @@ multiPlot <- function(x, statistic, graphics, obs.ct, log.y,
 
       } else {
         p <- p + ggplot2::geom_line(data = dat, linewidth = 1/3)
-        if (points) p <- p + ggplot2::geom_point()
+
+        if (points & !weekend) {
+          p <- p + ggplot2::geom_point()
+        } else if (!points & weekend) {
+          wknd <- weekdays(dat$date) %in% c("Saturday", "Sunday")
+          dat$wknd <- ifelse(isTRUE(wknd), "Sa-Su", "M-F")
+          Weekend <- dat[wknd == TRUE, ]
+          p <- p + 
+            ggplot2::scale_shape_manual(
+              name = NULL,
+              breaks = c("M-F", "Sa-Su"),
+              values = c(16, 1)) +
+            ggplot2::geom_point(
+              data = Weekend,
+              mapping = ggplot2::aes(shape = "Sa-Su"))
+        } else if (points & weekend) {
+          wknd <- weekdays(dat$date) %in% c("Saturday", "Sunday")
+          dat$wknd <- ifelse(isTRUE(wknd), "Sa-Su", "M-F")
+          Weekday <- dat[wknd == FALSE, ]
+          Weekend <- dat[wknd == TRUE, ]
+          p <- p + ggplot2::scale_shape_manual(
+              name = NULL,
+              breaks = c("M-F", "Sa-Su"),
+              values = c(16, 1)) +
+            ggplot2::geom_point(
+              data = Weekday,
+              mapping = ggplot2::aes(shape = "M-F")) +
+            ggplot2::geom_point(
+              data = Weekend,
+              mapping = ggplot2::aes(shape = "Sa-Su"))
+        }
       }
 
       if (log.y) {
@@ -3028,7 +3117,36 @@ rPlot <- function(x, statistic, graphics, obs.ct, legend.location,
       } else {
         p <- p + ggplot2::geom_line(linewidth = 0.5)
         
-        if (points) p <- p + ggplot2::geom_point()
+        if (points & !weekend) {
+          p <- p + ggplot2::geom_point()
+        } else if (!points & weekend) {
+          wknd <- weekdays(dat$date) %in% c("Saturday", "Sunday")
+          dat$wknd <- ifelse(isTRUE(wknd), "Sa-Su", "M-F")
+          Weekend <- dat[wknd == TRUE, ]
+          p <- p + 
+            ggplot2::scale_shape_manual(
+              name = NULL,
+              breaks = c("M-F", "Sa-Su"),
+              values = c(16, 1)) +
+            ggplot2::geom_point(
+              data = Weekend,
+              mapping = ggplot2::aes(shape = "Sa-Su"))
+        } else if (points & weekend) {
+          wknd <- weekdays(dat$date) %in% c("Saturday", "Sunday")
+          dat$wknd <- ifelse(isTRUE(wknd), "Sa-Su", "M-F")
+          Weekday <- dat[wknd == FALSE, ]
+          Weekend <- dat[wknd == TRUE, ]
+          p <- p + ggplot2::scale_shape_manual(
+              name = NULL,
+              breaks = c("M-F", "Sa-Su"),
+              values = c(16, 1)) +
+            ggplot2::geom_point(
+              data = Weekday,
+              mapping = ggplot2::aes(shape = "M-F")) +
+            ggplot2::geom_point(
+              data = Weekend,
+              mapping = ggplot2::aes(shape = "Sa-Su"))
+        }
         
         if (!multi.plot) {
           p <- p + ggplot2::facet_wrap(ggplot2::vars(.data$platform), nrow = 2)
@@ -3581,7 +3699,36 @@ rTotPlot <- function(x, statistic, graphics, obs.ct, legend.location, points,
       } else {
         p <- p + ggplot2::geom_line(linewidth = 0.5)
         
-        if (points) p <- p + ggplot2::geom_point()
+        if (points & !weekend) {
+          p <- p + ggplot2::geom_point()
+        } else if (!points & weekend) {
+          wknd <- weekdays(dat$date) %in% c("Saturday", "Sunday")
+          dat$wknd <- ifelse(isTRUE(wknd), "Sa-Su", "M-F")
+          Weekend <- dat[wknd == TRUE, ]
+          p <- p + 
+            ggplot2::scale_shape_manual(
+              name = NULL,
+              breaks = c("M-F", "Sa-Su"),
+              values = c(16, 1)) +
+            ggplot2::geom_point(
+              data = Weekend,
+              mapping = ggplot2::aes(shape = "Sa-Su"))
+        } else if (points & weekend) {
+          wknd <- weekdays(dat$date) %in% c("Saturday", "Sunday")
+          dat$wknd <- ifelse(isTRUE(wknd), "Sa-Su", "M-F")
+          Weekday <- dat[wknd == FALSE, ]
+          Weekend <- dat[wknd == TRUE, ]
+          p <- p + ggplot2::scale_shape_manual(
+              name = NULL,
+              breaks = c("M-F", "Sa-Su"),
+              values = c(16, 1)) +
+            ggplot2::geom_point(
+              data = Weekday,
+              mapping = ggplot2::aes(shape = "M-F")) +
+            ggplot2::geom_point(
+              data = Weekend,
+              mapping = ggplot2::aes(shape = "Sa-Su"))
+        }
       }
 
       if (log.y) {
