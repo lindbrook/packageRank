@@ -6,9 +6,9 @@
 
 utils::globalVariables(".data")
 
-cranPlot <- function(x, statistic, graphics, obs.ct, points, log.y, smooth,
-  se, f, span, axis.package, axis.package.version, r.version, unit.observation, 
-  chatgpt, chatgpt.release, weekend) {
+cranPlot <- function(x, statistic, graphics, obs.ct, legend.location, points,
+  log.y, smooth, se, f, span, axis.package, axis.package.version, r.version, 
+  unit.observation, chatgpt, chatgpt.release, weekend) {
 
   dat <- x$cranlogs.data
   last.obs.date <- x$last.obs.date
@@ -626,10 +626,10 @@ cranPlot <- function(x, statistic, graphics, obs.ct, points, log.y, smooth,
   }
 }
 
-singlePlot <- function(x, statistic, graphics, obs.ct, points, smooth,
-  se, f, span, log.y, package.version, axis.package, axis.package.version,
-  dev.mode, r.version, same.xy, unit.observation, chatgpt, chatgpt.release,
-  weekend) {
+singlePlot <- function(x, statistic, graphics, obs.ct, legend.location, points, 
+  smooth, se, f, span, log.y, package.version, axis.package, 
+  axis.package.version, dev.mode, r.version, same.xy, unit.observation, chatgpt,
+  chatgpt.release, weekend) {
 
   dat <- x$cranlogs.data
   last.obs.date <- x$last.obs.date
@@ -1520,7 +1520,7 @@ multiPlot <- function(x, statistic, graphics, obs.ct, log.y,
           xlab = paste("log10", y.nm.case), main = paste(ttl, unique(dat$date)))
       } else {
         dotchart(dat[, statistic], labels = dat$package, xlab = y.nm.case,
-           main = paste(ttl, unique(dat$date)))
+          main = paste(ttl, unique(dat$date)))
       }
     } else if (obs.ct > 1) {
       if (length(x$package) > 8) {

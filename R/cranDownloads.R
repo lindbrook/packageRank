@@ -202,9 +202,9 @@ plot.cranDownloads <- function(x, statistic = "count", graphics = "auto",
         chatgpt, chatgpt.release, weekend)
     }
   } else if (is.null(x$package)) {
-    cranPlot(x, statistic, graphics, obs.ct, points, log.y, smooth, se, f,
-      span, axis.package, axis.package.version, r.version, unit.observation,
-      chatgpt, chatgpt.release, weekend)
+    cranPlot(x, statistic, graphics, obs.ct, legend.location, points, log.y, 
+      smooth, se, f, span, axis.package, axis.package.version, r.version, 
+      unit.observation, chatgpt, chatgpt.release, weekend)
   } else {
     if (multi.plot) {
       multiPlot(x, statistic, graphics, obs.ct, log.y, legend.location,
@@ -212,10 +212,10 @@ plot.cranDownloads <- function(x, statistic = "count", graphics = "auto",
         axis.package, axis.package.version, r.version, unit.observation,
         chatgpt, chatgpt.release, weekend)
     } else {
-      singlePlot(x, statistic, graphics, obs.ct, points, smooth, se, f,
-        span, log.y, package.version, axis.package, axis.package.version, 
-        dev.mode, r.version, same.xy, unit.observation, chatgpt, 
-        chatgpt.release, weekend)
+      singlePlot(x, statistic, graphics, obs.ct, legend.location, points,
+        smooth, se, f, span, log.y, package.version, axis.package, 
+        axis.package.version, dev.mode, r.version, same.xy, unit.observation, 
+        chatgpt, chatgpt.release, weekend)
     }
   }
 }
