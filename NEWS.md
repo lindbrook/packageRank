@@ -1,3 +1,8 @@
+### packageRank 0.10.0.9005
+
+- add legend() for plot.cranDownloads(grpahics = "base", weekend = TRUE).
+
+
 ### packageRank 0.10.0.9004
 
 - enable weekend = TRUE in plot.cranDownloads(graphics = "ggplot2").

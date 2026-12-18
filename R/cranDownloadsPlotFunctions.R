@@ -277,6 +277,14 @@ cranPlot <- function(x, statistic, graphics, obs.ct, legend.location, points,
               points(wk.end$date, wk.end[, y.nm], pch = 1, cex = 3/4)
             }
           }
+
+          legend(x = legend.location,
+                 legend = "Sa-Su",
+                 pch = 1,
+                 cex = 3/4,
+                 bg = NULL,
+                 title = NULL,
+                 bty = "y")
         }
 
         if (smooth) {
@@ -1059,6 +1067,14 @@ singlePlot <- function(x, statistic, graphics, obs.ct, legend.location, points,
                 points(wk.end$date, wk.end[, y.nm], pch = 1, cex = 3/4)
               }
             }
+
+            legend(x = legend.location,
+                   legend = "Sa-Su",
+                   pch = 1,
+                   cex = 3/4,
+                   bg = NULL,
+                   title = NULL,
+                   bty = "y")
           }
 
           if (isTRUE(package.version) | package.version == "line") {
@@ -1864,6 +1880,14 @@ multiPlot <- function(x, statistic, graphics, obs.ct, log.y,
                     col = cbPalette[i], pch = 1)
                 }
               }
+
+              legend(x = ip.legend.location,
+                     legend = "Sa-Su",
+                     pch = 1,
+                     cex = 3/4,
+                     bg = NULL,
+                     title = NULL,
+                     bty = "n")
             }
 
             if (smooth) {
@@ -2712,6 +2736,14 @@ rPlot <- function(x, statistic, graphics, obs.ct, legend.location,
                 cex = 3/4, col = pltfrm.col[i], pch = 1)
             }))
           }
+
+          legend(x = ip.legend.location,
+                 legend = "Sa-Su",
+                 pch = 1,
+                 cex = 3/4,
+                 bg = NULL,
+                 title = NULL,
+                 bty = "n")
         }
 
         if (points) {
@@ -3466,7 +3498,15 @@ rTotPlot <- function(x, statistic, graphics, obs.ct, legend.location, points,
               points(wk.end$date, wk.end[, statistic], pch = 1, cex = 3/4)
             }
           }
-        }
+
+          legend(x = legend.location,
+                 legend = "Sa-Su",
+                 pch = 1,
+                 cex = 3/4,
+                 bg = NULL,
+                 title = NULL,
+                 bty = "y")
+          }
       }
 
       if (smooth) {
