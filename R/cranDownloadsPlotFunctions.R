@@ -6,9 +6,9 @@
 
 utils::globalVariables(".data")
 
-cranPlot <- function(x, statistic, graphics, obs.ct, points, log.y, smooth,
-  se, f, span, axis.package, axis.package.version, r.version, unit.observation, 
-  chatgpt, chatgpt.release, weekend) {
+cranPlot <- function(x, statistic, graphics, obs.ct, legend.location, points,
+  log.y, smooth, se, f, span, axis.package, axis.package.version, r.version, 
+  unit.observation, chatgpt, chatgpt.release, weekend) {
 
   dat <- x$cranlogs.data
   last.obs.date <- x$last.obs.date
@@ -277,6 +277,14 @@ cranPlot <- function(x, statistic, graphics, obs.ct, points, log.y, smooth,
               points(wk.end$date, wk.end[, y.nm], pch = 1, cex = 3/4)
             }
           }
+
+          legend(x = legend.location,
+                 legend = "Sa-Su",
+                 pch = 1,
+                 cex = 3/4,
+                 bg = NULL,
+                 title = NULL,
+                 bty = "y")
         }
 
         if (smooth) {
@@ -626,10 +634,10 @@ cranPlot <- function(x, statistic, graphics, obs.ct, points, log.y, smooth,
   }
 }
 
-singlePlot <- function(x, statistic, graphics, obs.ct, points, smooth,
-  se, f, span, log.y, package.version, axis.package, axis.package.version,
-  dev.mode, r.version, same.xy, unit.observation, chatgpt, chatgpt.release,
-  weekend) {
+singlePlot <- function(x, statistic, graphics, obs.ct, legend.location, points, 
+  smooth, se, f, span, log.y, package.version, axis.package, 
+  axis.package.version, dev.mode, r.version, same.xy, unit.observation, chatgpt,
+  chatgpt.release, weekend) {
 
   dat <- x$cranlogs.data
   last.obs.date <- x$last.obs.date
@@ -1059,6 +1067,14 @@ singlePlot <- function(x, statistic, graphics, obs.ct, points, smooth,
                 points(wk.end$date, wk.end[, y.nm], pch = 1, cex = 3/4)
               }
             }
+
+            legend(x = legend.location,
+                   legend = "Sa-Su",
+                   pch = 1,
+                   cex = 3/4,
+                   bg = NULL,
+                   title = NULL,
+                   bty = "y")
           }
 
           if (isTRUE(package.version) | package.version == "line") {
@@ -1520,7 +1536,7 @@ multiPlot <- function(x, statistic, graphics, obs.ct, log.y,
           xlab = paste("log10", y.nm.case), main = paste(ttl, unique(dat$date)))
       } else {
         dotchart(dat[, statistic], labels = dat$package, xlab = y.nm.case,
-           main = paste(ttl, unique(dat$date)))
+          main = paste(ttl, unique(dat$date)))
       }
     } else if (obs.ct > 1) {
       if (length(x$package) > 8) {
@@ -1864,6 +1880,14 @@ multiPlot <- function(x, statistic, graphics, obs.ct, log.y,
                     col = cbPalette[i], pch = 1)
                 }
               }
+
+              legend(x = ip.legend.location,
+                     legend = "Sa-Su",
+                     pch = 1,
+                     cex = 3/4,
+                     bg = NULL,
+                     title = NULL,
+                     bty = "n")
             }
 
             if (smooth) {
@@ -2712,6 +2736,14 @@ rPlot <- function(x, statistic, graphics, obs.ct, legend.location,
                 cex = 3/4, col = pltfrm.col[i], pch = 1)
             }))
           }
+
+          legend(x = ip.legend.location,
+                 legend = "Sa-Su",
+                 pch = 1,
+                 cex = 3/4,
+                 bg = NULL,
+                 title = NULL,
+                 bty = "n")
         }
 
         if (points) {
@@ -3466,7 +3498,15 @@ rTotPlot <- function(x, statistic, graphics, obs.ct, legend.location, points,
               points(wk.end$date, wk.end[, statistic], pch = 1, cex = 3/4)
             }
           }
-        }
+
+          legend(x = legend.location,
+                 legend = "Sa-Su",
+                 pch = 1,
+                 cex = 3/4,
+                 bg = NULL,
+                 title = NULL,
+                 bty = "y")
+          }
       }
 
       if (smooth) {
