@@ -1,6 +1,6 @@
 ### packageRank 0.10.0.9004
 
-- enable weekend = TRUE in plot.cranDownloads(grpahics = "ggplot2").
+- enable weekend = TRUE in plot.cranDownloads(graphics = "ggplot2").
 
 
 ### packageRank 0.10.0.9003
