@@ -14,6 +14,18 @@ cranPlot <- function(x, statistic, graphics, obs.ct, legend.location, points,
   last.obs.date <- x$last.obs.date
   type <- ifelse(points, "o", "l")
 
+  if (unit.observation == "day") {
+    x.unit <- "daily"
+  } else if (unit.observation == "week") {
+    x.unit <- "weekly"
+  } else if (unit.observation == "month") {
+    x.unit <- "monthly"
+  } else if (unit.observation == "year") {
+    x.unit <- "yearly"
+  }
+
+  x.label <- paste0("Date ", '(', x.unit, ')')
+
   y.nm <- statistic
   y.nm.case <- tools::toTitleCase(statistic)
 
@@ -81,11 +93,11 @@ cranPlot <- function(x, statistic, graphics, obs.ct, legend.location, points,
         ylim <- range(c(dat[, y.nm], est.data[, y.nm]))
 
         if (log.y) {
-          plot(complete$date, complete[, y.nm], type = type, xlab = "Date",
+          plot(complete$date, complete[, y.nm], type = type, xlab = x.label,
             ylab = paste("log10", y.nm.case), xlim = xlim, ylim = ylim,
             log = "y", pch = 16)
         } else {
-          plot(complete$date, complete[, y.nm], type = type, xlab = "Date",
+          plot(complete$date, complete[, y.nm], type = type, xlab = x.label,
             ylab = y.nm.case, xlim = xlim, ylim = ylim, pch = 16)
         }
 
@@ -173,11 +185,11 @@ cranPlot <- function(x, statistic, graphics, obs.ct, legend.location, points,
         ylim <- range(ylim.data[, y.nm])
 
         if (log.y) {
-          plot(complete[, c("date", statistic)], type = type, xlab = "Date",
+          plot(complete[, c("date", statistic)], type = type, xlab = x.label,
             ylab = paste("log10", y.nm.case), xlim = xlim, ylim = ylim,
             pch = 16, log = "y")
         } else {
-          plot(complete[, c("date", statistic)], type = type, xlab = "Date",
+          plot(complete[, c("date", statistic)], type = type, xlab = x.label,
             ylab = y.nm.case, xlim = xlim, ylim = ylim, pch = 16)
         }
 
@@ -250,10 +262,10 @@ cranPlot <- function(x, statistic, graphics, obs.ct, legend.location, points,
         ylim <- range(dat[, y.nm])
 
         if (log.y) {
-          plot(dat$date, dat[, y.nm], type = type, xlab = "Date",
+          plot(dat$date, dat[, y.nm], type = type, xlab = x.label,
             ylab = paste("log10", y.nm.case), log = "y", pch = NA)
         } else {
-          plot(dat$date, dat[, y.nm], type = type, xlab = "Date",
+          plot(dat$date, dat[, y.nm], type = type, xlab = x.label,
             ylab = y.nm.case, pch = NA)
         }
         
@@ -622,8 +634,8 @@ cranPlot <- function(x, statistic, graphics, obs.ct, legend.location, points,
       }
 
       p <- p + ggplot2::theme_bw() +
-               ggplot2::labs(x = "Date") +
                ggplot2::labs(title = "Total Package Downloads") +
+               ggplot2::labs(x = x.label) +
                ggplot2::theme(legend.position = "bottom",
                               panel.grid.major = ggplot2::element_blank(),
                               panel.grid.minor = ggplot2::element_blank(),
@@ -642,6 +654,18 @@ singlePlot <- function(x, statistic, graphics, obs.ct, legend.location, points,
   dat <- x$cranlogs.data
   last.obs.date <- x$last.obs.date
   type <- ifelse(points, "o", "l")
+
+  if (unit.observation == "day") {
+    x.unit <- "daily"
+  } else if (unit.observation == "week") {
+    x.unit <- "weekly"
+  } else if (unit.observation == "month") {
+    x.unit <- "monthly"
+  } else if (unit.observation == "year") {
+    x.unit <- "yearly"
+  }
+
+  x.label <- paste0("Date ", '(', x.unit, ')')
 
   y.nm <- statistic
   y.nm.case <- tools::toTitleCase(statistic)
@@ -712,11 +736,11 @@ singlePlot <- function(x, statistic, graphics, obs.ct, legend.location, points,
           est.data <- plot.data[[i]]$est.data
 
           if (log.y) {
-            plot(complete$date, complete[, y.nm], type = type, xlab = "Date", 
+            plot(complete$date, complete[, y.nm], type = type, xlab = x.label, 
               ylab = paste("log10", y.nm.case), xlim = xlim, ylim = ylim, 
               log = "y", pch = 16)
           } else {
-            plot(complete$date, complete[, y.nm], type = type, xlab = "Date", 
+            plot(complete$date, complete[, y.nm], type = type, xlab = x.label, 
               ylab = y.nm.case, xlim = xlim, ylim = ylim, pch = 16)
           }
 
@@ -899,11 +923,11 @@ singlePlot <- function(x, statistic, graphics, obs.ct, legend.location, points,
           complete <- plot.data[[i]]$complete
 
           if (log.y) {
-            plot(complete[, c("date", y.nm)], type = type, xlab = "Date",
+            plot(complete[, c("date", y.nm)], type = type, xlab = x.label,
               ylab = paste("log10", y.nm.case), xlim = xlim, ylim = ylim,
               pch = 16, log = "y")
           } else {
-            plot(complete[, c("date", y.nm)], type = type, xlab = "Date",
+            plot(complete[, c("date", y.nm)], type = type, xlab = x.label,
               ylab = y.nm.case, xlim = xlim, ylim = ylim, pch = 16)
           }
 
@@ -1039,11 +1063,11 @@ singlePlot <- function(x, statistic, graphics, obs.ct, legend.location, points,
           }
 
           if (log.y) {
-            plot(pkg.dat$date, pkg.dat[, y.nm], type = type, xlab = "Date",
+            plot(pkg.dat$date, pkg.dat[, y.nm], type = type, xlab = x.label,
               ylab = paste("log10", y.nm.case), xlim = xlim, ylim = ylim,
               log = "y", pch = NA)
           } else {
-            plot(pkg.dat$date, pkg.dat[, y.nm], type = type, xlab = "Date",
+            plot(pkg.dat$date, pkg.dat[, y.nm], type = type, xlab = x.label,
               ylab = y.nm.case, xlim = xlim, ylim = ylim, pch = NA)
           }
 
@@ -1497,12 +1521,12 @@ singlePlot <- function(x, statistic, graphics, obs.ct, legend.location, points,
 
       p <- p + ggplot2::facet_wrap(ggplot2::vars(.data$package),
                  nrow = 2) +
-               ggplot2::labs(x = "Date") +
+               ggplot2::labs(x = x.label) +
                ggplot2::theme_bw() +
                ggplot2::theme(legend.position = "bottom",
                               panel.grid.major = ggplot2::element_blank(),
                               panel.grid.minor = ggplot2::element_blank())
-      
+
       suppressWarnings(print(p))
     }
   }
@@ -1516,6 +1540,18 @@ multiPlot <- function(x, statistic, graphics, obs.ct, log.y,
   dat <- x$cranlogs.data
   last.obs.date <- x$last.obs.date
   y.nm.case <- tools::toTitleCase(statistic)
+
+  if (unit.observation == "day") {
+    x.unit <- "daily"
+  } else if (unit.observation == "week") {
+    x.unit <- "weekly"
+  } else if (unit.observation == "month") {
+    x.unit <- "monthly"
+  } else if (unit.observation == "year") {
+    x.unit <- "yearly"
+  }
+
+  x.label <- paste0("Date ", '(', x.unit, ')')
 
   if (statistic == "count") {
     ttl <- "Package Download Counts"
@@ -1580,10 +1616,10 @@ multiPlot <- function(x, statistic, graphics, obs.ct, log.y,
 
           if (log.y) {
             plot(dat[, vars], pch = NA, log = "y", xlim = xlim, ylim = ylim,
-              main = ttl, xlab = "Date", ylab = paste("log10", y.nm.case))
+              main = ttl, xlab = x.label, ylab = paste("log10", y.nm.case))
           } else {
             plot(dat[, vars], pch = NA, xlim = xlim, ylim = ylim, main = ttl, 
-              xlab = "Date", ylab = y.nm.case)
+              xlab = x.label, ylab = y.nm.case)
           }
 
           invisible(lapply(seq_along(pkg.data), function(i) {
@@ -1730,10 +1766,10 @@ multiPlot <- function(x, statistic, graphics, obs.ct, log.y,
 
           if (log.y) {
             plot(dat[, vars], pch = NA, log = "y", xlim = xlim, ylim = ylim,
-              main = ttl, xlab = "Date", ylab = paste("log10", y.nm.case))
+              main = ttl, xlab = x.label, ylab = paste("log10", y.nm.case))
           } else {
             plot(dat[, vars], pch = NA, xlim = xlim, ylim = ylim, main = ttl,
-               xlab = "Date", ylab = y.nm.case)
+               xlab = x.label, ylab = y.nm.case)
           }
 
           invisible(lapply(seq_along(plot.data), function(i) {
@@ -1839,10 +1875,10 @@ multiPlot <- function(x, statistic, graphics, obs.ct, log.y,
         } else {
           if (log.y) {
             plot(dat[, vars], pch = NA, log = "y", xlim = xlim, ylim = ylim,
-              main = ttl, xlab = "Date", ylab = paste("log10", y.nm.case))
+              main = ttl, xlab = x.label, ylab = paste("log10", y.nm.case))
           } else {
             plot(dat[, vars], pch = NA, xlim = xlim, ylim = ylim, main = ttl,
-              xlab = "Date", ylab = y.nm.case)
+              xlab = x.label, ylab = y.nm.case)
           }
 
           invisible(lapply(seq_along(x$package), function(i) {
@@ -2330,7 +2366,7 @@ multiPlot <- function(x, statistic, graphics, obs.ct, log.y,
       }
       
       p <- p + ggplot2::theme_bw() +
-               ggplot2::labs(x = "Date") +
+               ggplot2::labs(x = x.label) +
                ggplot2::theme(legend.position = "bottom",
                               legend.title = ggplot2::element_blank(),
                               panel.grid.major = ggplot2::element_blank(),
@@ -2352,6 +2388,18 @@ rPlot <- function(x, statistic, graphics, obs.ct, legend.location,
   y.nm.case <- tools::toTitleCase(y.nm)
   last.obs.date <- x$last.obs.date
   type <- ifelse(points, "o", "l")
+
+  if (unit.observation == "day") {
+    x.unit <- "daily"
+  } else if (unit.observation == "week") {
+    x.unit <- "weekly"
+  } else if (unit.observation == "month") {
+    x.unit <- "monthly"
+  } else if (unit.observation == "year") {
+    x.unit <- "yearly"
+  }
+
+  x.label <- paste0("Date ", '(', x.unit, ')')
 
   if (isTRUE(r.version) | r.version == "line") {  
     rvers.data <- rversions::r_versions()
@@ -2434,10 +2482,10 @@ rPlot <- function(x, statistic, graphics, obs.ct, legend.location,
         ylim <- range(c(dat[, statistic], est.stat))
 
         if (log.y) {
-          plot(dat$date, dat[, statistic], pch = NA, xlab = "Date",
+          plot(dat$date, dat[, statistic], pch = NA, xlab = x.label,
             ylab = paste("log10", y.nm.case), ylim = ylim, log = "y")
         } else {
-          plot(dat$date, dat[, statistic], pch = NA, xlab = "Date", 
+          plot(dat$date, dat[, statistic], pch = NA, xlab = x.label, 
             ylab = y.nm.case, ylim = ylim)
         }
 
@@ -2582,10 +2630,10 @@ rPlot <- function(x, statistic, graphics, obs.ct, legend.location,
         ylim <- range(range.data[, statistic])
 
         if (log.y) {
-          plot(dat$date, dat[, statistic], pch = NA, xlab = "Date",
+          plot(dat$date, dat[, statistic], pch = NA, xlab = x.label,
             ylab = paste("log10", y.nm.case), ylim = ylim, log = "y")
         } else {
-          plot(dat$date, dat[, statistic], pch = NA, xlab = "Date", 
+          plot(dat$date, dat[, statistic], pch = NA, xlab = x.label, 
             ylab = y.nm.case, ylim = ylim)
         }
 
@@ -2681,12 +2729,12 @@ rPlot <- function(x, statistic, graphics, obs.ct, legend.location,
         if (log.y) {
           plot(dat[dat$platform == "win", "date"],
                dat[dat$platform == "win", statistic],
-               pch = NA, ylim = ylim, xlab = "Date",
+               pch = NA, ylim = ylim, xlab = x.label,
                ylab = paste("log10", y.nm.case), log = "y")
         } else {
           plot(dat[dat$platform == "win", "date"],
                dat[dat$platform == "win", statistic],
-               pch = NA, ylim = ylim, xlab = "Date", ylab = y.nm.case)
+               pch = NA, ylim = ylim, xlab = x.label, ylab = y.nm.case)
         }
 
         pltfrm <- sort(unique(dat$platform))
@@ -3211,7 +3259,7 @@ rPlot <- function(x, statistic, graphics, obs.ct, legend.location,
       }
 
       p <- p + ggplot2::theme_bw() +
-               ggplot2::labs(x = "Date") +
+               ggplot2::labs(x = x.label) +
                ggplot2::labs(title = "Total R Application Downloads") +
                ggplot2::theme(legend.position = "bottom",
                               panel.grid.major = ggplot2::element_blank(),
@@ -3256,6 +3304,18 @@ rTotPlot <- function(x, statistic, graphics, obs.ct, legend.location, points,
                       row.names = NULL)
   }
 
+  if (unit.observation == "day") {
+    x.unit <- "daily"
+  } else if (unit.observation == "week") {
+    x.unit <- "weekly"
+  } else if (unit.observation == "month") {
+    x.unit <- "monthly"
+  } else if (unit.observation == "year") {
+    x.unit <- "yearly"
+  }
+
+  x.label <- paste0("Date ", '(', x.unit, ')')
+  
   y.nm.case <- tools::toTitleCase(statistic)
 
   if (obs.ct == 1) {
@@ -3324,11 +3384,11 @@ rTotPlot <- function(x, statistic, graphics, obs.ct, legend.location, points,
         ylim <- range(c(dat[, statistic], est.data[, statistic]))
         
         if (log.y) {
-          plot(complete[, vars], type = type, xlab = "Date",
+          plot(complete[, vars], type = type, xlab = x.label,
             ylab = paste("log10", y.nm.case), xlim = xlim, ylim = ylim,
             log = "y", pch = 16)
         } else {
-          plot(complete[, vars], type = type, xlab = "Date", ylab = y.nm.case,
+          plot(complete[, vars], type = type, xlab = x.label, ylab = y.nm.case,
             xlim = xlim, ylim = ylim, pch = 16)
         }
 
@@ -3414,11 +3474,11 @@ rTotPlot <- function(x, statistic, graphics, obs.ct, legend.location, points,
         ylim <- range(ylim.data[, statistic])
 
         if (log.y) {
-          plot(complete[, vars], type = type, xlab = "Date",
+          plot(complete[, vars], type = type, xlab = x.label,
             ylab = paste("log10", y.nm.case), xlim = xlim, ylim = ylim,
             pch = 16, log = "y")
         } else {
-          plot(complete[, vars], type = type, xlab = "Date", ylab = y.nm.case,
+          plot(complete[, vars], type = type, xlab = x.label, ylab = y.nm.case,
             xlim = xlim, ylim = ylim, pch = 16)
         }
 
@@ -3469,10 +3529,10 @@ rTotPlot <- function(x, statistic, graphics, obs.ct, legend.location, points,
         }
 
         if (log.y) {
-          plot(dat[, vars], type = type, xlab = "Date", log = "y", pch = NA,
+          plot(dat[, vars], type = type, xlab = x.label, log = "y", pch = NA,
             ylab = paste("log10", y.nm.case))
         } else {
-          plot(dat[, vars], type = type, xlab = "Date", ylab = y.nm.case,
+          plot(dat[, vars], type = type, xlab = x.label, ylab = y.nm.case,
             pch = NA)
         }
 
@@ -3794,7 +3854,7 @@ rTotPlot <- function(x, statistic, graphics, obs.ct, legend.location, points,
       }
 
       p <- p + ggplot2::theme_bw() +
-               ggplot2::labs(x = "Date") +
+               ggplot2::labs(x = x.label) +
                ggplot2::labs(title = "Total R Application Downloads") +
                ggplot2::theme(legend.position = "bottom",
                                panel.grid.major = ggplot2::element_blank(),

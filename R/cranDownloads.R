@@ -218,7 +218,6 @@ plot.cranDownloads <- function(x, statistic = "count", graphics = "auto",
         chatgpt, chatgpt.release, weekend)
     }
   }
-  title(sub = paste0("unit observation: ", unit.observation), cex.sub = 0.9)
 }
 
 #' Print method for cranDownloads().

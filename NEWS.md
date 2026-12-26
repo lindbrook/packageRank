@@ -1,11 +1,16 @@
+### packageRank 0.10.0.9008
+
+- move unit of observation to x-label in plot.cranDownloads().
+
+
 ### packageRank 0.10.0.9007
 
-- amend unit observation subtitle in plot.packageLog().
+- amend unit of observation subtitle in plot.packageLog().
 
 
 ### packageRank 0.10.0.9006
 
-- add unit observation subtitle to plot.cranDownloads().
+- add unit of observation subtitle to plot.cranDownloads().
 
 
 ### packageRank 0.10.0.9005
