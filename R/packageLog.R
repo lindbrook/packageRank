@@ -178,14 +178,14 @@ plot.packageLog <- function(x, type = "2D", unit.observation = "minute",
   }
   
   invisible(lapply(names(plot.data), function(nm) {
-    logPlot(plot.data[[nm]], type, unit.observation, points[nm],
+    plotLog(plot.data[[nm]], type, unit.observation, points[nm],
       log.date, x.tick, ylim, nm, smooth, x2.tick)
   }))
   
   if (length(x) > 1) grDevices::devAskNewPage(ask = FALSE)
 }
 
-logPlot <- function(pkg, type, unit.observation, points, log.date, x.tick, ylim,
+plotLog <- function(pkg, type, unit.observation, points, log.date, x.tick, ylim,
   nm, smooth, x2.tick) {
   
   xlab <- "UTC 24-Hour Clock"
@@ -215,7 +215,7 @@ logPlot <- function(pkg, type, unit.observation, points, log.date, x.tick, ylim,
   }
   day <- weekdays(log.date, abbreviate = TRUE)
   title(main = paste0(nm, " @ ", log.date, " (", day, ")"))
-  title(sub = paste0("unit.observation: ", unit.observation), cex.sub = 0.9)
+  title(sub = paste0("unit observation: ", unit.observation), cex.sub = 0.9)
 }
 
 #' Print method for packageLog().
