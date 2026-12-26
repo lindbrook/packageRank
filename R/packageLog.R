@@ -215,7 +215,7 @@ plotLog <- function(pkg, type, unit.observation, points, log.date, x.tick, ylim,
   }
   day <- weekdays(log.date, abbreviate = TRUE)
   title(main = paste0(nm, " @ ", log.date, " (", day, ")"))
-  title(sub = paste0("unit.observation: ", unit.observation), cex.sub = 0.9)
+  title(sub = paste0("unit observation: ", unit.observation), cex.sub = 0.9)
 }
 
 #' Print method for packageLog().

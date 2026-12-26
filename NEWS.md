@@ -1,3 +1,8 @@
+### packageRank 0.10.0.9007
+
+- amned unit observation subtitle in plot.packageLog().
+
+
 ### packageRank 0.10.0.9006
 
 - add unit observation subtitle to plot.cranDownloads().
