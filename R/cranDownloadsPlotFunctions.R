@@ -634,8 +634,8 @@ cranPlot <- function(x, statistic, graphics, obs.ct, legend.location, points,
       }
 
       p <- p + ggplot2::theme_bw() +
-               ggplot2::labs(x = "Date") +
                ggplot2::labs(title = "Total Package Downloads") +
+               ggplot2::labs(x = x.label) +
                ggplot2::theme(legend.position = "bottom",
                               panel.grid.major = ggplot2::element_blank(),
                               panel.grid.minor = ggplot2::element_blank(),
@@ -1521,12 +1521,12 @@ singlePlot <- function(x, statistic, graphics, obs.ct, legend.location, points,
 
       p <- p + ggplot2::facet_wrap(ggplot2::vars(.data$package),
                  nrow = 2) +
-               ggplot2::labs(x = "Date") +
+               ggplot2::labs(x = x.label) +
                ggplot2::theme_bw() +
                ggplot2::theme(legend.position = "bottom",
                               panel.grid.major = ggplot2::element_blank(),
                               panel.grid.minor = ggplot2::element_blank())
-      
+
       suppressWarnings(print(p))
     }
   }
@@ -2366,7 +2366,7 @@ multiPlot <- function(x, statistic, graphics, obs.ct, log.y,
       }
       
       p <- p + ggplot2::theme_bw() +
-               ggplot2::labs(x = "Date") +
+               ggplot2::labs(x = x.label) +
                ggplot2::theme(legend.position = "bottom",
                               legend.title = ggplot2::element_blank(),
                               panel.grid.major = ggplot2::element_blank(),
@@ -3259,7 +3259,7 @@ rPlot <- function(x, statistic, graphics, obs.ct, legend.location,
       }
 
       p <- p + ggplot2::theme_bw() +
-               ggplot2::labs(x = "Date") +
+               ggplot2::labs(x = x.label) +
                ggplot2::labs(title = "Total R Application Downloads") +
                ggplot2::theme(legend.position = "bottom",
                               panel.grid.major = ggplot2::element_blank(),
@@ -3854,7 +3854,7 @@ rTotPlot <- function(x, statistic, graphics, obs.ct, legend.location, points,
       }
 
       p <- p + ggplot2::theme_bw() +
-               ggplot2::labs(x = "Date") +
+               ggplot2::labs(x = x.label) +
                ggplot2::labs(title = "Total R Application Downloads") +
                ggplot2::theme(legend.position = "bottom",
                                panel.grid.major = ggplot2::element_blank(),
