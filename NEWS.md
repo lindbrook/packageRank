@@ -1,3 +1,8 @@
+### packageRank 0.10.0.9006
+
+- add unit observation subtitle to plot.cranDownloads().
+
+
 ### packageRank 0.10.0.9005
 
 - add legend() for plot.cranDownloads(grpahics = "base", weekend = TRUE).
