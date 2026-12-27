@@ -1,3 +1,8 @@
+### packageRank 0.10.0.9009
+
+- amend package.version code for plot.cranDownloads(graphics = "ggplot2").
+
+
 ### packageRank 0.10.0.9008
 
 - move unit of observation to x-label in plot.cranDownloads().

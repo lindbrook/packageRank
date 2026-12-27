@@ -1218,16 +1218,10 @@ singlePlot <- function(x, statistic, graphics, obs.ct, legend.location, points,
         exp.dates <- seq.Date(from = min(dat$date), to = max(dat$date), 
           by = "day")
         pkg.history <- packageHistory(x$package, check.package = FALSE)
-
-        if (length(x$package) > 1) {
-          pkg.history <- do.call(rbind, lapply(pkg.history, function(x) {
-            x[x$Date %in% exp.dates, c("Package", "Version", "Date")]
-          }))
-          row.names(pkg.history) <- NULL
-        } else {
-          vars <- c("Package", "Version", "Date")
-          pkg.history <- pkg.history[pkg.history$Date %in% exp.dates, vars]
-        }
+        
+        pkg.history <- do.call(rbind, lapply(pkg.history, function(x) {
+          x[x$Date %in% exp.dates, c("Package", "Version", "Date")]
+        }))
         
         names(pkg.history) <- tolower(names(pkg.history))
         
@@ -2076,16 +2070,10 @@ multiPlot <- function(x, statistic, graphics, obs.ct, log.y,
         exp.dates <- seq.Date(from = min(dat$date), to = max(dat$date), 
           by = "day")
         pkg.history <- packageHistory(x$package, check.package = FALSE)
-
-        if (length(x$package) > 1) {
-          pkg.history <- do.call(rbind, lapply(pkg.history, function(x) {
-            x[x$Date %in% exp.dates, c("Package", "Version", "Date")]
-          }))
-          row.names(pkg.history) <- NULL
-        } else {
-          vars <- c("Package", "Version", "Date")
-          pkg.history <- pkg.history[pkg.history$Date %in% exp.dates, vars]
-        }
+        
+        pkg.history <- do.call(rbind, lapply(pkg.history, function(x) {
+          x[x$Date %in% exp.dates, c("Package", "Version", "Date")]
+        }))
         
         names(pkg.history) <- tolower(names(pkg.history))
         
