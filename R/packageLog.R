@@ -166,14 +166,14 @@ plot.packageLog <- function(x, type = "2D", unit.observation = "minute",
       ylim <- c(0, max(cts))
     } else {
       ylim <- NULL
-    }    
+    }
   }
   
   if (length(x) > 1) grDevices::devAskNewPage(ask = TRUE)
   
   if (points == "auto") {
     obs.ct <- vapply(plot.data, nrow, integer(1L))
-    points <- ifelse (obs.ct > 100,  FALSE, TRUE)
+    points <- ifelse (obs.ct > 100, FALSE, TRUE)
     names(points) <- names(plot.data)
   }
   
@@ -190,7 +190,7 @@ plotLog <- function(pkg, type, unit.observation, points, log.date, x.tick, ylim,
   
   xlab <- "UTC 24-Hour Clock"
  
-  if (type == "1D") {    
+  if (type == "1D") {
     plot(pkg$time, rep(1, nrow(pkg)), pch = 0, xaxt = "n", yaxt = "n",
       xlab = xlab, ylab = NA, xlim = range(x.tick)) 
   } else if (type == "2D") {
@@ -199,7 +199,7 @@ plotLog <- function(pkg, type, unit.observation, points, log.date, x.tick, ylim,
     if (points) points(pkg$time, pkg$count, pch = 0, cex = 0.75)
     if (smooth) {
       smooth.data <- stats::loess(pkg$count ~ as.numeric(pkg$time))
-      lines(pkg$time, smooth.data$fitted, col = "blue", lwd = 1.25)  
+      lines(pkg$time, smooth.data$fitted, col = "blue", lwd = 1.25)
     }
   }
   

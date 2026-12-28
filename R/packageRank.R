@@ -224,7 +224,7 @@ ggPlot <- function(x, log.y, freqtab, iqr, package.data, y.max, date) {
   
   label.size <- 3
 
-  if (length(package) == 1) {  
+  if (length(package) == 1) {
     xlabel.nudge <- 4000
     ylabel.nudge <- 0.75
   } else if (length(package) == 2) {
