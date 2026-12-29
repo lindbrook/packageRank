@@ -153,11 +153,11 @@ basePlot <- function(pkg, log.y, freqtab, iqr, package.data, y.max, date) {
   points(which(names(freqtab) == names(freqtab[1])), y.max,
     col = "dodgerblue")
   text(which(names(freqtab) == names(freqtab[1])), y.max, pos = 4,
-    labels = paste(names(freqtab[1]), "=", format(freqtab[1],
+    labels = paste(names(freqtab[1]), "=", format(10^freqtab[1],
     big.mark = ",")), cex = 0.8, col = "dodgerblue")
   text(which(names(freqtab) == names(freqtab[length(freqtab)])), y.max,
-    labels = paste("Tot = ", format(sum(freqtab), big.mark = ",")), cex = 0.8,
-    col = "dodgerblue", pos = 2)
+    labels = paste("Tot = ", format(sum(10^freqtab), big.mark = ",")),
+    cex = 0.8, col = "dodgerblue", pos = 2)
 
   if (inherits(date, "Date")) {
     day <- weekdays(as.Date(date), abbreviate = TRUE)
@@ -215,12 +215,11 @@ ggPlot <- function(x, log.y, freqtab, iqr, package.data, y.max, date) {
   point.data <- do.call(rbind, point.data)
 
   top.pkg <- paste(download.data[first, "package"], "=",
-    format(download.data[first, "y"], big.mark = ","))
-  tot.dwnld <- paste("Total =", format(sum(freqtab), big.mark = ","))
+    format(10^download.data[first, "y"], big.mark = ","))
+  tot.dwnld <- paste("Total =", format(sum(10^freqtab), big.mark = ","))
 
   xlabel <- paste0(round(package.data$percentile, 2), "%")
-  if (log.y) ylabel <- format(10^point.data$y, big.mark = ",")
-  else ylabel <- format(point.data$y, big.mark = ",")
+  ylabel <- format(10^point.data$y, big.mark = ",")
   
   label.size <- 3
 
