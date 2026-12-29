@@ -1,3 +1,8 @@
+### packageRank 0.10.0.9010
+
+- amend format of top package and total download counts in plot.packageRank().
+
+
 ### packageRank 0.10.0.9009
 
 - amend package.version code for plot.cranDownloads(graphics = "ggplot2").
